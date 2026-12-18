@@ -2,8 +2,6 @@
 
 A team word-association game inspired by Codenames, built with React, Tailwind CSS, and Firebase. A laptop or TV shows the board, and each team's codemaster can use a phone to see the answer key.
 
-[Play ClueCrew](https://cluecrew-c74bd.web.app/).
-
 ## How to play
 
 1. Split into Green and Blue and pick one codemaster for each team.
