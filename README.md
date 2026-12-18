@@ -2,7 +2,7 @@
 
 ClueCrew is a modern, interactive team word-association game inspired by Codenames, built with React, Tailwind CSS, and Framer Motion.
 
-Play for free [here](https://zapulam.github.io/ClueCrew).
+[Play ClueCrew](https://cluecrew-c74bd.web.app/).
 
 ![React](https://img.shields.io/badge/React-19.0.0-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.6-38B2AC) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.4.1-purple)
 
@@ -28,7 +28,7 @@ ClueCrew is a team-based word association game where players work together to id
 
 ### Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 22, as used by the deployment workflow
 - npm or yarn package manager
 
 ### Installation
@@ -101,21 +101,11 @@ The popup closes itself once both codemasters have joined, so guessers can't sca
 
 ### How it works
 
-The site stays a static GitHub Pages app. Phones and the big screen talk through a [Firebase Realtime Database](https://firebase.google.com/docs/database) (free Spark plan) that the browser calls directly. The big screen is the only one that changes the board: phones send small requests (reveal a word, end the turn) that the big screen checks against the rules and applies.
+Firebase Hosting serves the static site. Phones and the big screen sync through [Firebase Realtime Database](https://firebase.google.com/docs/database). Phones send requests to reveal a word or end a turn, and the big screen checks each request against the game rules before updating the board.
 
-Firebase is only downloaded once someone clicks **Connect codemaster phones**. While `src/lib/firebaseConfig.js` is empty, the phone feature is hidden and the game works as a single-screen app.
+The browser loads the Firebase SDK when someone connects codemaster phones or opens a room link. ClueCrew uses the project ID and database URL in `src/lib/firebaseConfig.js`. These are public identifiers. The database rules prevent room listings and validate the data sent to rooms. Anyone holding a room code can see that game's key, so keep the QR code out of view of guessers.
 
-### One-time Firebase setup
-
-1. Go to the [Firebase console](https://console.firebase.google.com) and **Create a project**. Google Analytics isn't needed.
-2. Open **Build → Realtime Database → Create Database**, pick a location, and choose **Start in locked mode**.
-3. In the **Rules** tab, replace everything with the contents of [`database.rules.json`](database.rules.json) and click **Publish**.
-4. Copy the **database URL** (top of the Data tab) and the **project ID** (Project settings → General) into `src/lib/firebaseConfig.js`.
-5. Merge into `main`, which deploys the site.
-
-These two values are public identifiers, not secrets: the rules decide what anyone can read or write. They keep the database root private, so rooms can't be listed, they only accept valid room codes, and inside a room they only accept data shaped exactly like the game's (no extra fields, checked values, capped lengths). Anyone holding a room's code can see that game's key, which is why the QR code shouldn't be left on screen.
-
-The free plan allows 100 simultaneous connections (about 33 games at once) and 1 GB of storage. Each room takes about 2 KB.
+If you're setting up a separate Firebase project, see the [deployment guide](docs/deployment.md).
 
 ### Testing locally with the Firebase emulator
 
@@ -138,9 +128,7 @@ Open the board at the **Network** address Vite prints (not `localhost`), then sc
 
 ## Deployment
 
-Merging into `main` deploys the site automatically. A GitHub Actions workflow (`.github/workflows/deploy.yml`) installs, lints, builds and publishes it to GitHub Pages. Pull requests get the same lint and build check, without publishing.
-
-One-time setup: in the repo's **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+GitHub Actions lints and builds each pull request. After the one-time setup, pushes to `main` deploy to Firebase Hosting through the GitHub `production` environment. The deploy uses Workload Identity Federation so GitHub can sign in to Google Cloud with short-lived credentials. See the [deployment guide](docs/deployment.md) for setup and launch steps.
 
 ## 🤝 Contributing
 

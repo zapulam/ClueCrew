@@ -39,3 +39,7 @@ env/
 
 # Config
 config.yml
+
+# Firebase emulator and GitHub Actions credentials
+.firebase/
+gha-creds-*.json
