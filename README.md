@@ -1,147 +1,57 @@
 # ClueCrew
 
-ClueCrew is a modern, interactive team word-association game inspired by Codenames, built with React, Tailwind CSS, and Framer Motion.
+A team word-association game inspired by Codenames, built with React, Tailwind CSS, and Firebase. A laptop or TV shows the board, and each team's codemaster can use a phone to see the answer key.
 
 [Play ClueCrew](https://cluecrew-c74bd.web.app/).
 
-![React](https://img.shields.io/badge/React-19.0.0-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.6-38B2AC) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.4.1-purple)
+## How to play
 
-## 🎮 Game Overview
+1. Split into Green and Blue and pick one codemaster for each team.
+2. On the big screen, choose **Connect codemaster phones**. Each codemaster scans the QR code or enters the room code and picks their team. The game starts when both join.
+3. The active team's codemaster gives a clue. Teammates guess out loud, then the codemaster taps the chosen word and confirms the reveal.
+4. Keep guessing after a correct reveal, or choose **End turn** to pass. The first team to reveal all its words wins.
 
-ClueCrew is a team-based word association game where players work together to identify their team's words while avoiding the opponent's words and the deadly assassin. This digital version features a sleek, modern interface with smooth animations and intuitive controls.
+For a single-screen game, choose **Start New Game**. Use **Switch to Codemaster View** to check the answer key while guessers look away. With phones connected, **Start New Game** or **New code** opens a fresh room with a new QR code.
 
-## ✨ Features
+### Rules
 
-- **🎯 Dual View Modes**: Toggle between Player View (sees only revealed cards) and Codemaster View (sees all card roles)
-- **📲 Codemaster Phones**: Codemasters scan a QR code, see their words on their own phone, and tap guesses to reveal them on the big screen
-- **🔁 Turns**: Always shows whose turn it is, with an End Turn button
-- **🎉 Reveal Animations**: Confetti for a correct guess, and distinct animations for the other team's word, a free word, and the assassin
-- **🎨 Modern UI**: Dark theme with smooth animations and responsive design
-- **📱 Responsive Design**: Works seamlessly on desktop and mobile devices
-- **🎲 Dynamic Game Generation**: Random word selection from a curated word list
-- **⚡ Real-time Updates**: Instant feedback and game state management
-- **🎪 Smooth Animations**: Polished transitions using Framer Motion
-- **🎯 Win Detection**: Automatic win condition checking with themed popups
-- **🔄 Collapsible Sidebar**: Space-efficient navigation with smooth animations
+- Green goes first. The board has 25 words with nine green, eight blue, seven neutral, and one assassin.
+- Revealing a neutral word passes the turn. Revealing the other team's word also counts toward their total.
+- Revealing the assassin immediately gives the win to the other team.
+- The optional turn timer shows **Time's up** when it expires. Play continues until the team makes a wrong guess or chooses **End turn**. Click the clock to pause it.
 
-## 🚀 Getting Started
+## Run it locally
 
-### Prerequisites
-
-- Node.js 22, as used by the deployment workflow
-- npm or yarn package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd ClueCrew
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:5173` (or the port shown in your terminal)
-
-### Building for Production
+Use Node.js 22 and npm.
 
 ```bash
-npm run build
-npm run preview
+git clone https://github.com/zapulam/ClueCrew.git
+cd ClueCrew
+npm ci
+npm run dev
 ```
 
-## 🎯 How to Play
+Open `http://localhost:5173/`. Run `npm run lint` to check the code, `npm run build` to build it, and `npm run preview` to preview the build.
 
-### Game Setup
-- The game uses 25 words arranged in a 5x5 grid
-- Words are randomly assigned roles: 9 Red Team, 8 Blue Team, 7 Neutral, 1 Assassin
-- Red team goes first
-
-### Team Roles
-- **Red Team**: 9 words to find
-- **Blue Team**: 8 words to find  
-- **Neutral**: 7 words (safe to guess, but don't help either team)
-- **Assassin**: 1 word (instant loss if revealed)
-
-### Gameplay
-1. **Codemaster View**: One player can toggle to see all card roles
-2. **Player View**: Other players see only revealed cards
-3. **Take Turns**: Click cards to reveal them
-4. **Win Condition**: First team to find all their words wins
-5. **Lose Condition**: Revealing the assassin causes instant loss
-
-### Controls
-- **New Game**: Start a fresh game (with confirmation if game is in progress). With codemaster phones, it also closes the old room and shows a new QR code
-- **End Turn**: Stop guessing and pass the turn to the other team
-- **Turn Timer**: Pick a turn length (or Off) on the start screen, the New Game prompt or the codemaster phones popup. It's a guide only: when it runs out the clock shows "Time's up", and the turn still passes on a wrong guess or **End turn**. Click the clock to pause it. The timer runs on the big screen only
-- **Toggle View**: Switch between Player and Codemaster modes
-- **Codemaster Phones**: Show the QR code for codemasters to scan
-- **Collapse Sidebar**: Minimize the sidebar for more game space
-- **Help**: Access game rules and instructions
-
-## 📲 Codemaster Phones
-
-Instead of peeking at the shared screen, each team's codemaster can use their own phone:
-
-1. On the big screen, click **Connect codemaster phones** (on the start screen or the phone button in the header). A QR code and a 6-letter room code appear.
-2. Each codemaster scans the QR code (or opens the site and types the code) and picks their team. Once both have joined, the game starts by itself.
-3. The phone lists every word grouped by color: your team first, then the other team, Free, and Assassin. The dot at the top glows in your team's color on your turn and is grey otherwise. **Switch team** changes teams.
-4. When your team guesses a word out loud, tap it and confirm. The big screen reveals the card and plays the animation. Taps only count on your team's turn, and **End turn** passes the turn.
-
-The popup closes itself once both codemasters have joined, so guessers can't scan it. **New code** starts over: it ends the current game (anyone who peeked has seen its key), disconnects both phones and shows a fresh code. The next game starts when both codemasters have scanned it. If cards have already been revealed, it asks first. **New Game** does the same: the old room goes away with the old game, both phones are disconnected and the QR code comes up for the next one.
-
-### How it works
-
-Firebase Hosting serves the static site. Phones and the big screen sync through [Firebase Realtime Database](https://firebase.google.com/docs/database). Phones send requests to reveal a word or end a turn, and the big screen checks each request against the game rules before updating the board.
-
-The browser loads the Firebase SDK when someone connects codemaster phones or opens a room link. ClueCrew uses the project ID and database URL in `src/lib/firebaseConfig.js`. These are public identifiers. The database rules prevent room listings and validate the data sent to rooms. Anyone holding a room code can see that game's key, so keep the QR code out of view of guessers.
-
-If you're setting up a separate Firebase project, see the [deployment guide](docs/deployment.md).
-
-### Testing locally with the Firebase emulator
-
-You don't need a Firebase project to try the phone feature locally:
+To test phones with a local Firebase Realtime Database, start the emulator with Java 21 installed.
 
 ```bash
-npx firebase-tools emulators:start --only database --project demo-cluecrew   # needs Java
-VITE_FIREBASE_EMULATOR=9000 npm run dev -- --host
+npx --yes firebase-tools@15.37.0 emulators:start --only database --project demo-cluecrew
 ```
 
-Open the board at the **Network** address Vite prints (not `localhost`), then scan the QR code with a phone on the same Wi-Fi. The phone then reaches both the page and the emulator through your computer's address. You can also put `VITE_FIREBASE_EMULATOR=9000` in `.env.development.local` instead of the command line. The emulator setting is ignored in production builds.
+Put `VITE_FIREBASE_EMULATOR=9000` in `.env.development.local`, then run `npm run dev -- --host` in another terminal. Open Vite's **Network** address on the big screen and scan the QR code with phones on the same Wi-Fi.
 
-## 🔧 Development
+## How it works
 
-### Available Scripts
-- `npm run dev`: Start development server
-- `npm run build`: Build for production
-- `npm run preview`: Preview production build
-- `npm run lint`: Run ESLint
+Firebase Hosting serves the static app. The big screen runs the game using `src/lib/game.js` and syncs the board through [Firebase Realtime Database](https://firebase.google.com/docs/database).
+
+- The big screen publishes the board to `rooms/{code}/game`. Phones send reveal and end-turn requests to `rooms/{code}/requests`, and the big screen validates each request before applying it.
+- The [database rules](database.rules.json) prevent room listing and validate room data. Anyone with the room code can see that game's answer key, so keep the QR code away from guessers.
 
 ## Deployment
 
-GitHub Actions lints and builds each pull request. After the one-time setup, pushes to `main` deploy to Firebase Hosting through the GitHub `production` environment. The deploy uses Workload Identity Federation so GitHub can sign in to Google Cloud with short-lived credentials. See the [deployment guide](docs/deployment.md) for setup and launch steps.
+GitHub Actions lints and builds pull requests, and `main` requires the `ci` check. A merge to `main` starts a Firebase Hosting deployment that waits for approval in the `production` environment. After approval, GitHub signs in to Google Cloud using Workload Identity Federation. See the [deployment guide](docs/deployment.md) for setup.
 
-## 🤝 Contributing
+## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📞 Support
-
-If you encounter any issues or have questions, please open an issue on the GitHub repository.
-
----
-
-**Enjoy playing ClueCrew! 🎉**
+Fork the repository, create a branch, and open a pull request. For problems or questions, [open an issue](https://github.com/zapulam/ClueCrew/issues).
