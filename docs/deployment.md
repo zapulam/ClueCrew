@@ -39,7 +39,7 @@ gcloud iam workload-identity-pools providers describe github-actions \
 echo "$SA_EMAIL"
 ```
 
-3. In the [GitHub repository settings](https://github.com/zapulam/ClueCrew/settings/environments), create an environment named `production`. Under **Deployment branches and tags**, select **Selected branches and tags** and add a branch rule for `main`.
+3. In the [GitHub repository settings](https://github.com/zapulam/ClueCrew/settings/environments), create an environment named `production`. Under **Deployment branches and tags**, select **Selected branches and tags** and add a branch rule for `main`. Add the repository owner as a required reviewer.
 4. Add these two **Environment variables** in `production`.
 
    | Variable | Value |
@@ -47,9 +47,11 @@ echo "$SA_EMAIL"
    | `GCP_WORKLOAD_IDENTITY_PROVIDER` | The provider resource path printed by `gcloud … providers describe` |
    | `GCP_SERVICE_ACCOUNT` | The printed service account email |
 
+5. In **Settings → Rules → Rulesets**, require the GitHub Actions `ci` check before merging into `main`.
+
 ## First deployment
 
-Merge the migration into `main` and check that both `ci` and `deploy` passed in the **Build and deploy** workflow. If the first deploy fails immediately after creating the identity pool and provider, give Google Cloud a few minutes to propagate the settings, then rerun the workflow.
+Merge the migration into `main`. After `ci` passes, the required reviewer can approve the `production` deployment from the **Build and deploy** workflow run. Check that `deploy` passes after approval. If the first deploy fails immediately after creating the identity pool and provider, give Google Cloud a few minutes to propagate the settings, then rerun the workflow.
 
 Open the Firebase Hosting URL, start a game, and scan the room QR code with a phone. Confirm that the link uses the Firebase Hosting domain and that a phone guess updates the board. After confirming the new site, retire the old GitHub Pages site if you no longer need the old address.
 
