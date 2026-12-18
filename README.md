@@ -22,7 +22,7 @@ For a single-screen game, choose **Start New Game**. Use **Switch to Codemaster 
 
 ## Run it locally
 
-Use Node.js 22 and npm.
+Use Node.js 24.12 or later and npm.
 
 ```bash
 git clone https://github.com/zapulam/ClueCrew.git
